@@ -2,7 +2,6 @@
   "LiteBuildConfig": {
     "apps": ["lab"],
     "contents": ["files"],
-    "output_dir": "_output",
-    "apps_redirect": true
+    "output_dir": "_output"
   }
 }
