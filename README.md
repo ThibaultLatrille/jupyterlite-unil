@@ -52,6 +52,22 @@ The saved state persists across visits for that visitor on that browser/device, 
 lost if they clear site data or use another browser/device. To keep a modified file,
 the visitor must download it (right-click → Download, or File → Save as).
 
+## Storage & updates
+
+Redeploying the site **never invalidates browser storage**: IndexedDB lives in the
+visitor's browser, scoped to the origin, and is untouched by pushes to `gh-pages`.
+
+- The contents drive reads `local copy || served file`: once a visitor has saved a
+  notebook, **their version shadows any file you later deploy** — pushing an updated
+  `serie_1` will not overwrite what a student saved locally.
+- Pushing different notebooks over time is safe: previously saved files stay in the
+  browser and remain visible even if no longer served.
+- The only ways a visitor gets your new version of a file they already saved: they
+  clear site data, or you change the file's path/name (a fresh storage key).
+- Caveat: the storage database name is a constant, so all JupyterLite sites under the
+  same `*.github.io` origin share one namespace keyed by file path — avoid serving
+  same-named files from different projects on that origin.
+
 ## Caveat: `serie_3_optimizing_corrected.ipynb`
 
 That notebook uses `numba` (`@nb.njit`) and `multiprocessing`/`ProcessPoolExecutor`.
