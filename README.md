@@ -23,11 +23,22 @@ Opening that URL redirects to JupyterLab with the three notebooks of this repo:
 ## Rebuilding and redeploying
 
 ```bash
-pip install jupyterlite jupyterlite-pyodide-kernel jupyterlab
-jupyter lite build          # produces _output/
+python3 -m venv ~/jupyterlite-venv
+~/jupyterlite-venv/bin/pip install jupyterlite jupyterlite-pyodide-kernel 'jupyterlab>=4.4.3,<4.5'
+~/jupyterlite-venv/bin/jupyter lite build   # produces _output/
 # deploy: commit _output/ contents to the gh-pages branch and push
-git push origin gh-pages
+git push --force origin gh-pages
 ```
+
+Notes:
+- Use a **virtualenv**: JupyterLite discovers installed lab extensions under
+  `sys.prefix/share/jupyter/labextensions`, which a `--user` pip install does not
+  populate correctly.
+- `jupyterlab` must be `>=4.4.3,<4.5` to match `jupyterlite-pyodide-kernel` 0.6.x;
+  with JupyterLab 4.5 the Pyodide kernel extension is silently not registered and
+  notebooks show "No Kernel".
+- The notebooks' kernelspec is set to `python` (the name the Pyodide kernel
+  registers as), so cells start without a kernel-selection dialog.
 
 GitHub Pages for this repo is configured to serve the root of the `gh-pages` branch.
 
