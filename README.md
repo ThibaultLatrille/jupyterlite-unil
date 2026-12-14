@@ -1,1 +1,48 @@
 # jupyterlite-unil
+
+A [JupyterLite](https://github.com/jupyterlite/jupyterlite) site that runs Jupyter
+entirely in the browser (Python via [Pyodide](https://pyodide.org), WebAssembly — no
+server, no installation needed by visitors).
+
+**Live site:** https://thibaultlatrille.github.io/jupyterlite-unil
+
+Opening that URL redirects to JupyterLab with the three notebooks of this repo:
+
+- `serie_1_intro_corrected.ipynb`
+- `serie_2_OOP_corrected.ipynb`
+- `serie_3_optimizing_corrected.ipynb`
+
+## Repository layout
+
+- `files/` — the notebooks served as the workspace root in the browser (the `files/`
+  folder of a JupyterLite deployment maps to the root of the in-browser file browser).
+- `jupyter_lite_config.json` — build configuration (builds the `lab` app, copies `files/`,
+  output to `_output/`).
+- `_output/` — the built static site (git-ignored), deployed to the `gh-pages` branch.
+
+## Rebuilding and redeploying
+
+```bash
+pip install jupyterlite jupyterlite-pyodide-kernel jupyterlab
+jupyter lite build          # produces _output/
+# deploy: commit _output/ contents to the gh-pages branch and push
+git push origin gh-pages
+```
+
+GitHub Pages for this repo is configured to serve the root of the `gh-pages` branch.
+
+## Where are files saved?
+
+JupyterLite runs 100 % client-side. When a visitor saves a file (notebook, script,
+upload), it is written to **their own browser's local storage (IndexedDB)**, scoped to
+the site origin `https://thibaultlatrille.github.io`. **Nothing is ever uploaded to
+GitHub or to any server** — the GitHub repo only holds the original, read-only copies.
+The saved state persists across visits for that visitor on that browser/device, and is
+lost if they clear site data or use another browser/device. To keep a modified file,
+the visitor must download it (right-click → Download, or File → Save as).
+
+## Caveat: `serie_3_optimizing_corrected.ipynb`
+
+That notebook uses `numba` (`@nb.njit`) and `multiprocessing`/`ProcessPoolExecutor`.
+Neither is available in Pyodide (single-threaded WASM sandbox), so those specific cells
+will raise an error when run in the browser. Series 1 and 2 (pure Python) run fine.
