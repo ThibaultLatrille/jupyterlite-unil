@@ -1,0 +1,57 @@
+{
+  "content": [
+    {
+      "content": null,
+      "created": "2026-12-14T11:05:51.339367Z",
+      "format": null,
+      "hash": null,
+      "hash_algorithm": null,
+      "last_modified": "2026-12-14T11:05:51.339367Z",
+      "mimetype": null,
+      "name": "serie_2_OOP_corrected.ipynb",
+      "path": "serie_2_OOP_corrected.ipynb",
+      "size": 60697,
+      "type": "notebook",
+      "writable": true
+    },
+    {
+      "content": null,
+      "created": "2026-12-14T11:05:51.338694Z",
+      "format": null,
+      "hash": null,
+      "hash_algorithm": null,
+      "last_modified": "2026-12-14T11:05:51.338694Z",
+      "mimetype": null,
+      "name": "serie_1_intro_corrected.ipynb",
+      "path": "serie_1_intro_corrected.ipynb",
+      "size": 40887,
+      "type": "notebook",
+      "writable": true
+    },
+    {
+      "content": null,
+      "created": "2026-12-14T11:05:51.339828Z",
+      "format": null,
+      "hash": null,
+      "hash_algorithm": null,
+      "last_modified": "2026-12-14T11:05:51.339828Z",
+      "mimetype": null,
+      "name": "serie_3_optimizing_corrected.ipynb",
+      "path": "serie_3_optimizing_corrected.ipynb",
+      "size": 26038,
+      "type": "notebook",
+      "writable": true
+    }
+  ],
+  "created": "2026-12-14T11:07:31.612808Z",
+  "format": "json",
+  "hash": null,
+  "hash_algorithm": null,
+  "last_modified": "2026-12-14T11:07:31.615102Z",
+  "mimetype": null,
+  "name": "",
+  "path": "",
+  "size": null,
+  "type": "directory",
+  "writable": true
+}
