@@ -42,6 +42,55 @@ Notes:
 
 GitHub Pages for this repo is configured to serve the root of the `gh-pages` branch.
 
+## Adding notebooks (or any files)
+
+1. Copy the `.ipynb` (and any helper `.py` modules / data files it imports) into `files/`.
+   Everything in `files/` appears at the root of the in-browser file browser.
+2. Make sure the notebook's kernelspec is `python` (display name `Python (Pyodide)`) so it
+   starts without a kernel dialog.
+3. Rebuild and redeploy:
+
+```bash
+~/jupyterlite-venv/bin/jupyter lite build
+git checkout --orphan gh-pages && git rm -rf --cached . -q
+git clean -fdxq -e _output && cp -r _output/. . && rm -rf _output
+git add -A && git commit -m "Deploy site" && git push --force origin gh-pages
+git checkout main
+```
+
+Visitors who already saved a same-named file keep their local copy (see *Storage & updates*).
+
+## Installing packages
+
+Three levels, depending on the package:
+
+1. **Pyodide built-ins** (numpy, scipy, pandas, matplotlib, scikit-learn, … — see
+   `PACKAGES.md`): just `import numpy` in a cell; Pyodide auto-loads it, or explicitly
+   `await pyodide.loadPackage("numpy")`.
+2. **Pure-Python PyPI wheels** (seaborn, plotly, nbformat, …): in a cell,
+   `import micropip; await micropip.install("seaborn")`. Works only for pure-Python
+   wheels. **This is ephemeral** — installed into the in-memory Pyodide filesystem and
+   lost on page reload, so put it in a setup cell at the top of the notebook.
+3. **Pre-bundle permanently**: add wheel URLs (or PyPI names) to `jupyter_lite_config.json`:
+
+```json
+{
+  "PipliteAddon": {
+    "piplite_urls": ["seaborn", "https://files.pythonhosted.org/.../somepkg-1.0-py3-none-any.whl"]
+  }
+}
+```
+
+   then rebuild/redeploy. Wheels are copied into the site (`pypi/` index) and
+   `micropip.install(...)` resolves them locally without network access. Still
+   per-session in memory.
+
+**Cannot be installed in the browser:** anything needing compiled C/C++/Rust
+extensions or OS features — `torch`, `tensorflow`, `numba`, `psutil`,
+`multiprocessing`/`ProcessPoolExecutor`, `subprocess`, `selenium`, server frameworks
+(`flask`, `fastapi`, `chainlit`), etc. See `PACKAGES.md` for the full audit of everything
+used in `11-Teaching`.
+
 ## Where are files saved?
 
 JupyterLite runs 100 % client-side. When a visitor saves a file (notebook, script,
